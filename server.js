@@ -2,10 +2,9 @@ const express = require('express');
 const app = express();
 const port = 3001;
 
-// Body Parser - აუცილებელია POST და PUT/PATCH მოთხოვნებისთვის JSON-ის წასაკითხად
 app.use(express.json());
 
-// ლოგერი
+
 app.use((req, res, next) => {
   const time = new Date().toISOString();
   console.log(`[${time}] ${req.method} ${req.originalUrl}`);
@@ -37,9 +36,6 @@ app.get('/', (req, res) => {
   res.send('გამარჯობა სამყარო, hello hello');
 });
 
-// ==========================================
-// 1. USER CRUD ოპერაციები
-// ==========================================
 
 // GET: მომხმარებლის წაკითხვა
 app.get('/user', (req, res) => {
@@ -64,11 +60,6 @@ app.delete('/user', (req, res) => {
   user = {};
   res.json({ message: 'User deleted successfully' });
 });
-
-
-// ==========================================
-// 2. PROJECTS CRUD ოპერაციები
-// ==========================================
 
 // GET: ყველა პროექტის წაკითხვა
 app.get('/projects', (req, res) => {
@@ -112,10 +103,6 @@ app.delete('/projects/:id', (req, res) => {
   res.json({ message: 'Project deleted successfully', data: deletedProject[0] });
 });
 
-
-// ==========================================
-// 3. SKILLS CRUD ოპერაციები
-// ==========================================
 
 // GET: ყველა უნარის წაკითხვა
 app.get('/skills', (req, res) => {
