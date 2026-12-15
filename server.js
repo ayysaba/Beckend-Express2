@@ -7,6 +7,7 @@ const Project = require('./models/Project');
 const Skill = require('./models/Skill');
 const createCrudRouter = require('./routes/crudRouter');
 const authRouter = require('./routes/authRouter');
+const aiRouter = require('./routes/aiRouter');
 const { authenticateToken } = require('./middleware/authMiddleware');
 
 const app = express();
@@ -39,6 +40,9 @@ app.get('/', (req, res) => {
 
 // ავტორიზაციისა და რეგისტრაციის როუტები
 app.use('/api/auth', authRouter);
+
+// Gemini AI როუტი (დაცულია JWT ტოკენით)
+app.use('/api/ai', authenticateToken, aiRouter);
 
 // 3 რესურსის crud როუტები (mongodb) - დაცულია JWT ტოკენით
 app.use('/api/users', authenticateToken, createCrudRouter(User, 'User'));
